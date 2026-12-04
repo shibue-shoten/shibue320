@@ -91,7 +91,7 @@
       });
     })(el);
   }
-  $$('.page-hero h1, [data-split]').forEach(splitChars);
+  $$('.page-hero h1:not([data-nosplit]), [data-split]').forEach(splitChars);
 
   // サブページ：見出し背後の透かし文字
   var ph = $('.page-hero');
