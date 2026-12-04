@@ -226,8 +226,13 @@
       .vehicles-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
+  <link rel="stylesheet" href="css/fx.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__fx)document.documentElement.classList.add('fx-fail')},3500);</script>
+  <script src="js/fx.js" defer></script>
 </head>
 <body>
+  <div class="fx-cover" id="fx-cover"></div>
+  <div class="fx-progress"></div>
 
   <!-- Header -->
   <header class="site-header" id="site-header">

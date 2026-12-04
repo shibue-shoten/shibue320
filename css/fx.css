@@ -1,0 +1,115 @@
+/* ==========================================================
+   fx.css — 全ページ共通の演出レイヤー
+   参考: oikaze（線画・ブロブ）/ Rinnai（パララックス）/ KOEL（ローダー・全画面メニュー）
+   JSが動かない場合は html.fx-fail で全て表示に戻す
+========================================================== */
+
+/* ---------- カバー（ローダー／ページ遷移幕） ---------- */
+.fx-cover {
+  position: fixed; inset: 0; z-index: 3000;
+  background: var(--color-bg-dark, #0d1a2b);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.fx-cover.is-open { animation: fxCoverOut .95s cubic-bezier(.76,0,.24,1) forwards; }
+.fx-cover.is-leaving { animation: fxCoverIn .56s cubic-bezier(.76,0,.24,1) forwards; }
+.fx-cover.is-done { display: none; }
+@keyframes fxCoverOut { to { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 14vh 14vh; } }
+@keyframes fxCoverIn { from { transform: translateY(100%); border-radius: 50% 50% 0 0 / 14vh 14vh 0 0; } to { transform: none; border-radius: 0; } }
+.fx-cover-inner { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.fx-cover.is-quick .fx-cover-inner { display: none; }
+.fx-cover-logo { width: 96px; height: 96px; overflow: visible; }
+.fx-cover-logo * { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: fxDraw 1.5s cubic-bezier(.6,0,.2,1) forwards; }
+.fx-cover-logo .a { stroke: #fff; stroke-width: 3; }
+.fx-cover-logo .b { stroke: #D4A017; stroke-width: 1.6; animation-delay: .25s; }
+.fx-cover-logo .c { stroke: #fff; stroke-width: 4; animation-delay: .5s; }
+.fx-cover-logo .d { stroke: #D4A017; animation-delay: .7s; stroke-width: 4; }
+@keyframes fxDraw { to { stroke-dashoffset: 0; } }
+.fx-cover-name { font-family: var(--font-serif, serif); letter-spacing: .5em; font-size: 1.05rem; padding-left: .5em; opacity: 0; animation: fxFade .8s .9s forwards; }
+.fx-cover-count { font-size: .72rem; letter-spacing: .25em; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+.fx-cover-bar { width: 160px; height: 1px; background: rgba(255,255,255,.18); overflow: hidden; }
+.fx-cover-bar i { display: block; height: 100%; background: #D4A017; transform: scaleX(0); transform-origin: left; }
+@keyframes fxFade { to { opacity: 1; } }
+
+/* ---------- スクロール進捗 ---------- */
+.fx-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 2500; background: linear-gradient(90deg, var(--color-main, #1A6FBF), var(--color-accent, #D4A017)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* ---------- カーソル追従リング（マウス環境のみ） ---------- */
+.fx-cursor { position: fixed; left: 0; top: 0; z-index: 2600; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid var(--color-accent, #D4A017); border-radius: 50%; pointer-events: none; opacity: 0; transition: width .3s, height .3s, margin .3s, background .3s, opacity .3s; mix-blend-mode: difference; }
+.fx-cursor.is-on { opacity: 1; }
+.fx-cursor.is-hover { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: rgba(212,160,23,.28); }
+@media (hover: none), (pointer: coarse) { .fx-cursor { display: none; } }
+
+/* ---------- ヘッダー（スクロールで隠れる） ---------- */
+.site-header { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+.site-header.is-hide { transform: translateY(-100%); }
+
+/* ---------- 全画面メニュー（KOEL風モーダル / 円形に広がる） ---------- */
+.mobile-menu {
+  display: flex; position: fixed; inset: 0; top: 0;
+  padding: 110px 9vw 8vh; background: var(--color-bg-dark, #0d1a2b); border: 0;
+  justify-content: center; gap: 0; z-index: 999; counter-reset: fxm;
+  clip-path: circle(0 at calc(100% - 38px) 34px); visibility: hidden;
+  transition: clip-path .8s cubic-bezier(.7,0,.2,1), visibility 0s .8s;
+}
+.mobile-menu.open { clip-path: circle(160% at calc(100% - 38px) 34px); visibility: visible; transition: clip-path .95s cubic-bezier(.7,0,.2,1), visibility 0s; }
+.mobile-menu a {
+  counter-increment: fxm; display: flex; align-items: baseline; gap: 1.1rem;
+  font-family: var(--font-serif, serif); font-size: clamp(1.5rem, 6.5vw, 2.2rem); font-weight: 700;
+  color: #fff !important; padding: .85rem 0; border-bottom: 1px solid rgba(255,255,255,.14);
+  opacity: 0; transform: translateY(26px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1), color .3s;
+}
+.mobile-menu a::before { content: "0" counter(fxm); font-family: var(--font-sans, sans-serif); font-size: .72rem; letter-spacing: .18em; color: var(--color-accent, #D4A017); }
+.mobile-menu.open a { opacity: 1; transform: none; transition-delay: calc(.3s + var(--i, 0) * .07s); }
+.mobile-menu a:hover { color: var(--color-accent, #D4A017) !important; }
+
+/* ---------- 出現アニメーション ---------- */
+.js .fx-r { opacity: 0; transform: translateY(44px); transition: opacity 1s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform 1s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+.js .fx-r[data-fx="left"] { transform: translateX(-70px); }
+.js .fx-r[data-fx="right"] { transform: translateX(70px); }
+.js .fx-r[data-fx="zoom"] { transform: scale(.9); }
+.js .fx-r.is-in { opacity: 1; transform: none; }
+
+.js .fx-clip { clip-path: inset(0 0 100% 0); transition: clip-path 1.3s cubic-bezier(.7,0,.2,1) var(--d, 0ms); }
+.js .fx-clip img { transform: scale(1.35); transition: transform 1.8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+.js .fx-clip.is-in { clip-path: inset(0); }
+.js .fx-clip.is-in img { transform: scale(1); }
+
+.fade-up { transition-duration: .95s, .95s; transition-timing-function: cubic-bezier(.2,.7,.2,1); }
+
+/* 文字を1文字ずつ迫り上げ */
+.fx-ch { display: inline-block; opacity: 0; transform: translateY(70%) rotate(5deg); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--c, 0) * 38ms + .35s); }
+.is-ready .fx-ch, .fx-ch.is-in { opacity: 1; transform: none; }
+
+/* スクロールで文字が点灯 */
+.fx-words .w { opacity: .16; transition: opacity .45s ease; }
+.fx-words .w.on { opacity: 1; }
+
+/* 流れる帯 */
+.mq { overflow: hidden; white-space: nowrap; }
+.mq-track { display: inline-flex; animation: fxMq 38s linear infinite; will-change: transform; }
+.mq--rev .mq-track { animation-direction: reverse; animation-duration: 46s; }
+@keyframes fxMq { to { transform: translateX(-50%); } }
+
+/* マグネットボタン */
+.btn { translate: var(--mx, 0) var(--my, 0); }
+
+/* ---------- サブページ見出しの演出 ---------- */
+.page-hero::after {
+  content: attr(data-wm); position: absolute; right: -2vw; bottom: -.18em; transform: translateX(var(--wx, 0));
+  font-family: var(--font-serif, serif); font-weight: 700; font-size: clamp(4.5rem, 17vw, 13rem); line-height: 1; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.14); text-transform: uppercase; pointer-events: none; letter-spacing: .02em;
+}
+.page-hero-eyebrow { opacity: 0; transform: translateY(14px); transition: opacity .8s .2s, transform .8s .2s; }
+.page-hero p, .page-hero .breadcrumb { opacity: 0; transform: translateY(20px); transition: opacity .9s .9s, transform .9s .9s; }
+.is-ready .page-hero-eyebrow, .is-ready .page-hero p, .is-ready .page-hero .breadcrumb { opacity: 1; transform: none; }
+
+/* ---------- フォールバック・低モーション ---------- */
+.fx-fail .fx-r, .fx-fail .fx-clip, .fx-fail .fx-ch, .fx-fail .fx-words .w { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+.fx-fail .fx-cover { display: none; }
+.fx-fail .page-hero-eyebrow, .fx-fail .page-hero p, .fx-fail .page-hero .breadcrumb { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-cover, .fx-cursor { display: none !important; }
+  .js .fx-r, .js .fx-clip, .fx-ch, .fx-words .w, .page-hero-eyebrow, .page-hero p, .page-hero .breadcrumb { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  .mq-track { animation: none; }
+}
