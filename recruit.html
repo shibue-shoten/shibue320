@@ -244,6 +244,18 @@
   <link rel="stylesheet" href="css/fx.css">
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__fx)document.documentElement.classList.add('fx-fail')},3500);</script>
   <script src="js/fx.js" defer></script>
+  <style>
+    /* ── 勤続年数 ── */
+    .tenure { text-align: center; }
+    .tenure .sec-title { font-size: clamp(1.7rem, 5vw, 2.6rem); }
+    .tenure-nums { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin: 2.5rem 0; }
+    .tenure-num { flex: 1 1 240px; max-width: 320px; background: var(--color-bg-dark); color: #fff; border-radius: var(--radius); padding: 2rem 1rem; }
+    .tenure-num dt { font-size: .85rem; letter-spacing: .08em; color: rgba(255,255,255,.7); }
+    .tenure-num dd { font-family: var(--font-serif); font-size: 1.2rem; }
+    .tenure-num .count { font-size: clamp(3.8rem, 12vw, 6rem); font-weight: 700; color: var(--color-accent); line-height: 1.2; margin-right: .15em; }
+    .tenure-text { line-height: 2.1; word-break: auto-phrase; }
+    .tenure-note { margin-top: 1rem; font-size: .75rem; color: var(--color-text-sub); }
+  </style>
 </head>
 <body>
   <div class="fx-cover" id="fx-cover"></div>
@@ -304,6 +316,26 @@
             <span class="current">採用情報</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Tenure（募集が終わったら「求人サイトに…」の文を直す） -->
+    <section class="section section--gray tenure">
+      <div class="container">
+        <div class="section-head fade-up">
+          <p class="sec-subtitle">Tenure</p>
+          <h2 class="sec-title">一番の新人で、勤続4年。</h2>
+        </div>
+        <dl class="tenure-nums fade-up fade-up-delay-1">
+          <div class="tenure-num"><dt>一番長いドライバー</dt><dd><span class="count" data-target="25">25</span>年</dd></div>
+          <div class="tenure-num"><dt>一番新しいドライバー</dt><dd><span class="count" data-target="4">4</span>年</dd></div>
+        </dl>
+        <p class="tenure-text fade-up fade-up-delay-2">
+          一番長いドライバーは25年。渋江商店は、人の<span style="white-space:nowrap">入れ替わりが</span>ほとんどない会社です。<br>
+          そのため、求人サイトに募集を出すのは<span style="white-space:nowrap">4年ぶり。</span><br>
+          長く働いてくれる仲間を、ひとり迎えます。
+        </p>
+        <p class="tenure-note">※勤続年数は2026年12月現在</p>
       </div>
     </section>
 
