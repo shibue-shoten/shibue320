@@ -19,7 +19,7 @@ function parse(file) {
   for (const k of ['title', 'description', 'date', 'category', 'slug']) if (!meta[k]) throw new Error(`${file}: ${k} がありません`);
   if (!/^[a-z0-9-]+$/.test(meta.slug)) throw new Error(`${file}: slug は半角英数とハイフンのみ`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${file}: date は YYYY-MM-DD`);
-  return { ...meta, body: m[2].trim() };
+  return { ...meta, body: m[2].replace(/<!--[sS]*?-->/g, '').trim() };
 }
 
 const posts = fs.existsSync(SRC)
